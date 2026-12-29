@@ -24,12 +24,11 @@ services:
         generateValue: true
       - key: ALLOWED_ORIGINS
         sync: false
-        # Comma-separated allowed frontend origins, e.g.:
-        # https://caterlink.vercel.app,http://localhost:5173
+        # Enter https://caterlink.onrender.com
       - key: COOKIE_SAMESITE
         value: none
       - key: FRONTEND_URL
-        value: https://catering-service-olive.vercel.app
+        value: https://caterlink.onrender.com
       - key: RESEND_API_KEY
         sync: false
       - key: EMAIL_FROM
@@ -40,3 +39,16 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
+
+  - type: web
+    name: caterlink
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE
+        value: https://caterlink-api.onrender.com/api
